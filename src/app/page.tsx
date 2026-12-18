@@ -7,13 +7,15 @@ const linkedIn = "https://www.linkedin.com/in/jasonrscherer/";
 function Wordmark({ reverse = false }: { reverse?: boolean }) {
   return (
     <Link className="wordmark" href="/" aria-label="Intrik8 Labs home">
-      <Image
-        src={reverse ? "/brand/Intrik8-Logo-Reverse.svg" : "/brand/Intrik8-Logo.svg"}
-        alt="Intrik8 Labs"
-        width={212}
-        height={52}
-        priority={!reverse}
-      />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcSet="/brand/Intrik8-Logo-Reverse.svg" />
+        <Image
+          src={reverse ? "/brand/Intrik8-Logo-Reverse.svg" : "/brand/Intrik8-Logo.svg"}
+          alt="Intrik8 Labs"
+          width={212}
+          height={52}
+        />
+      </picture>
     </Link>
   );
 }
@@ -62,9 +64,9 @@ export default function Home() {
           <div className="product-grid">
             <article>
               <div className="product-heading">
-                <svg aria-hidden="true" viewBox="0 0 40 40">
-                  <path d="M9 3h15l8 8v23H9zM24 3v9h8M4 10v29h22M15 19h11m-11 6h8" />
-                </svg>
+                <div className="product-icon">
+                  <Image src="/brand/skald.webp" alt="" width={660} height={220} />
+                </div>
                 <h3>Skald</h3>
                 <span>In design</span>
               </div>
@@ -76,9 +78,9 @@ export default function Home() {
             </article>
             <article>
               <div className="product-heading">
-                <svg aria-hidden="true" viewBox="0 0 40 40">
-                  <path d="M3 5h34v23H3zM3 22h34M20 28v7m-9 0h18" />
-                </svg>
+                <div className="product-icon">
+                  <Image src="/brand/yggdrasil.webp" alt="" width={660} height={220} />
+                </div>
                 <h3>Yggdrasil</h3>
                 <span>In planning</span>
               </div>
@@ -90,6 +92,12 @@ export default function Home() {
             </article>
           </div>
         </section>
+
+        <div className="knot shell" aria-hidden="true">
+          <svg width="104" height="28" viewBox="0 0 104 28" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M0 14h16L28 2l24 24L76 2l12 12h16M16 14l12 12L52 2l24 24 12-12M28 14l12-12 24 24 12-12L64 2 40 26Z" />
+          </svg>
+        </div>
 
         <section className="studio" id="studio" aria-labelledby="studio-title">
           <div className="shell section split">
