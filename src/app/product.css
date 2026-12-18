@@ -74,3 +74,45 @@
   .product-label { gap: .6rem; }
   .product-label span { padding-left: .6rem; font-size: .7rem; }
 }
+
+.roadmap-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+.roadmap-links a, .faq summary { font-weight: 700; }
+.roadmap-links a { color: var(--copper); font-size: 1rem; }
+.future { background: color-mix(in srgb, var(--copper) 6%, rgb(var(--paper))); }
+.roadmap-note { margin-top: 1rem; max-width: 60ch; }
+.roadmap { margin-top: 2rem; }
+.roadmap > div, .faq, .faq details + details {
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.roadmap > div {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 2rem;
+  padding-block: 1.35rem;
+}
+.roadmap dt {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: baseline;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.stage {
+  font-size: .76rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.faq h2 { margin: 0; }
+.faq summary { cursor: pointer; padding-block: 1rem; }
+.faq details:first-child summary { padding-top: 0; }
+.faq summary::marker { color: var(--copper); }
+.faq summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.faq details p { padding-bottom: 1.5rem; }
+@media (max-width: 60rem) {
+  .roadmap dt { display: block; }
+  .stage { display: block; }
+}
+@media (max-width: 48rem) {
+  .roadmap > div { grid-template-columns: 1fr; gap: .35rem; }
+}
