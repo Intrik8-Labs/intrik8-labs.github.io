@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <rect width="16" height="16" rx="3" fill="#103B31"/>
+  <g fill="#FAF5EA">
+    <path d="M8 .5 9 1.5V5.5L7 6.6V1.5Z M6 1.8V4L4.5 4.9V5.5L6 6.4V7L5 7.55 2.5 6.5V3.9Z"/>
+    <path transform="rotate(180 8 8)" d="M8 .5 9 1.5V5.5L7 6.6V1.5Z M6 1.8V4L4.5 4.9V5.5L6 6.4V7L5 7.55 2.5 6.5V3.9Z"/>
+  </g>
+  <path fill="#F49D66" d="M10 1.8 13.5 3.9V6.1L4.5 11.1 6 12V14.2L2.5 12.1V9.9L11.5 4.9 10 4Z"/>
+</svg>
