@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const description =
-  "Intrik8 Labs is an independent software studio in Las Vegas building Yggdrasil for asset management and Skald for document workflows.";
+  "Intrik8 Labs is an independent software studio in Las Vegas building Skald for document review and Yggdrasil for computer inventory.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.intrik8labs.com"),
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     title: "Intrik8 Labs | Software for Small Teams",
     description,
     siteName: "Intrik8 Labs",
-    images: [{ url: "/studio-world-tree.webp", alt: "A world tree engraved on a copper medallion" }],
+    images: [{ url: "/brand/share.jpg", width: 1200, height: 630, alt: "Intrik8 Labs | Software for small teams" }],
   },
 };
 
