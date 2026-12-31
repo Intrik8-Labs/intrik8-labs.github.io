@@ -13,8 +13,8 @@ export default function Home() {
             <p className="eyebrow">Independent software studio</p>
             <h1 id="hero-title">Software for<br /><em>small teams.</em></h1>
             <p className="intro">
-              We’re building tools to help you manage documents and track equipment
-              while keeping control of your data.
+              We’re building tools for document management and configurable business and IT
+              operations while keeping control of your data.
             </p>
             <div className="actions">
               <a className="button" href="#products">Explore products <span aria-hidden="true">↓</span></a>
@@ -49,10 +49,10 @@ export default function Home() {
                 <h3>Yggdrasil</h3>
                 <span>In planning</span>
               </div>
-              <p>Where did that laptop go? Yggdrasil is our planned IT operations platform,
-                starting with an inventory of your computers.</p>
-              <p>The first version will focus on what you own, where each machine is today
-                and where it’s been.</p>
+              <p>Yggdrasil is our planned modular business and IT operations platform. Start with
+                the capabilities you need and expand as your organization grows.</p>
+              <p>Our first milestone is computer inventory. Future editions will offer configurable
+                combinations of plugins on the same platform.</p>
               <Link className="text-link" href="/yggdrasil">Explore Yggdrasil <span aria-hidden="true">→</span></Link>
             </article>
           </div>

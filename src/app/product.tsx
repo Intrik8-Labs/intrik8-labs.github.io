@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Header, Footer, Arrow, github, linkedIn } from "./site-chrome";
@@ -25,6 +26,7 @@ type ProductProps = {
   steps: Step[];
   milestone: string;
   goals: [string, string][];
+  platformVision?: ReactNode;
   vision: string;
   roadmap: {
     stage: "Planned" | "Exploring";
@@ -59,7 +61,7 @@ export default function Product(props: ProductProps) {
             <p>{intro}</p>
             <div className="actions">
               <a className="button" href="#example">Try the example <span aria-hidden="true">↓</span></a>
-              <a className="text-link" href="#scope">What’s planned</a>
+              <a className="text-link" href={props.platformVision ? "#editions" : "#scope"}>{props.platformVision ? "Explore the editions" : "What’s planned"}</a>
             </div>
           </div>
           <div aria-hidden="true" className={`product-art ${skald ? "manuscript" : "tree"}`} />
@@ -69,6 +71,7 @@ export default function Product(props: ProductProps) {
           <p className="eyebrow">Initial release · {name}</p>
           <h2>{milestone}</h2>
           <div className="roadmap-links">
+            {props.platformVision && <a href="#editions">Edition concepts ↓</a>}
             <a href="#roadmap">Future features ↓</a>
             <a href="#deployment">Hosting ↓</a>
             <a href="#faq">FAQ ↓</a>
@@ -80,6 +83,7 @@ export default function Product(props: ProductProps) {
           </div>
           {!skald && <a className="text-link" href={`${github}/yggdrasil/tree/dev`}>Read the project plans on GitHub <Arrow /></a>}
         </section>
+        {props.platformVision}
         <section className="future" id="roadmap">
           <div className="shell section">
             <p className="eyebrow">Where we’re headed</p>
