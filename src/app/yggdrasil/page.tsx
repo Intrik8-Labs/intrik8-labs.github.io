@@ -2,8 +2,8 @@ import Product, { productMetadata } from "../product";
 
 export const metadata = productMetadata(
   "/yggdrasil",
-  "Yggdrasil | Computer inventory and location history | Intrik8 Labs",
-  "Explore the first planned Yggdrasil workflow for small IT teams and homelabs. Register computers, record moves and trace location history.",
+  "Yggdrasil | Modular business and IT operations | Intrik8 Labs",
+  "One planned modular platform for business and IT operations. Start with inventory and grow through configurable plugins, editions and repeatable deployments.",
 );
 
 export default function Yggdrasil() {
@@ -11,9 +11,9 @@ export default function Yggdrasil() {
     <Product
       name="Yggdrasil"
       status="In planning"
-      headline="Know what you own"
-      accent="and where it went."
-      intro="Yggdrasil is a planned IT operations platform for people who manage their own systems. It starts with a computer inventory that keeps track of each machine as it moves."
+      headline="Your business."
+      accent="Your configuration."
+      intro="Yggdrasil is a modular business and IT operations platform in planning. Start with the capabilities you need, customize your environment and expand as your business grows. The first milestone is self-hosted computer inventory."
       example="Trace a laptop’s journey"
       steps={[
         {
@@ -41,7 +41,8 @@ export default function Yggdrasil() {
         ["A history of moves", "See a computer’s current location and trace its earlier moves without overwriting its previous record."],
         ["A recovery test", "Restore the inventory into a clean installation and check that each computer and its location history survived."],
       ]}
-      vision="From inventory to daily IT operations"
+      platformVision={<PlatformVision />}
+      vision="From inventory to business operations"
       roadmap={[
         {
           stage: "Planned",
@@ -70,19 +71,82 @@ export default function Yggdrasil() {
         },
         {
           stage: "Exploring",
+          feature: "Purchasing and stock control",
+          benefit: "Order parts against a job, track available stock and connect business records to work orders.",
+        },
+        {
+          stage: "Exploring",
+          feature: "Configurable editions and forms",
+          benefit: "Choose a starting set of capabilities, tailor fields and views, and expand without changing platforms.",
+        },
+        {
+          stage: "Exploring",
           feature: "Compliance reporting",
           benefit: "Gather maintenance records and change history for a review without assembling evidence from separate spreadsheets.",
         },
       ]}
-      deployment="The inventory alpha will start on your own infrastructure. The goal is to keep your computer records and location history under your control, with a tested way to restore both."
-      hosting="We plan to add cloud hosting for teams that want managed infrastructure. We also plan to support isolated networks where an internet connection isn’t available."
+      deployment="The inventory alpha will start on your own infrastructure. We aim to keep the application, configuration and persistent data separate so a compatible installation can be rebuilt and its records restored from verified backups."
+      hosting="Longer-term, we plan to explore managed hosting, repeatable deployment configurations and support for isolated networks. Resource profiles would be tuned for actual workloads rather than requiring separate applications."
       faqs={[
         ["Can I install Yggdrasil today?", "Yggdrasil is in planning. We’ll test the first inventory workflow on real homelab computers before expanding the scope. The interactive example uses sample data."],
-        ["Will I need to use every feature?", "No. The platform is designed around optional modules. You could start with inventory and add maintenance or work orders when you need them."],
-        ["Is this meant for a homelab or a business?", "Both. The first milestone focuses on one person managing computers. Shared operations for small IT teams are a longer-term goal."],
+        ["Will I need to use every feature?", "No. Our intended model is a shared platform with optional plugins. Start with the capabilities you need and add others as they become available."],
+        ["Are the editions separate products?", "No. Editions are planned starting configurations of the same application, not separate codebases. Exact bundles and availability are still being designed."],
+        ["Will Yggdrasil require AI?", "No. We intend to support manual and automated configuration independently of AI. Optional AI assistance would propose changes for review, not replace authorization or validation."],
+        ["Can configuration replace a backup?", "No. Configuration describes how to set up the application. Restoring business records also requires compatible releases, data backups and any required credentials or files."],
+        ["Is this meant for a homelab or a business?", "Both. The first milestone focuses on one person managing computers. Shared IT and business operations are longer-term goals."],
         ["Will the first version monitor my computers?", "The first milestone covers registration, location changes and recovery. Automated health checks and diagnostics are planned for later."],
       ]}
-      question="What’s hard to track in your inventory?"
+      question="How would you configure your business?"
     />
+  );
+}
+
+const editions = [
+  { name: "Core", audience: "Build your own configuration", plugins: ["Identity and administration", "Plugin management"] },
+  { name: "Personal", audience: "Homelabs and personal systems", plugins: ["Inventory", "Maintenance"] },
+  { name: "IT", audience: "Internal IT departments", plugins: ["Inventory", "Maintenance", "Service desk", "Monitoring"] },
+  { name: "MSP", audience: "Managed service providers", plugins: ["IT capabilities", "Customer management", "Time tracking", "Billing"] },
+  { name: "Business", audience: "Small and growing businesses", plugins: ["CRM", "Projects and work orders", "Purchasing", "Stock control"] },
+  { name: "Enterprise", audience: "Larger organizations", plugins: ["Business and IT capabilities", "Advanced workflows", "Reporting", "Organization administration"] },
+];
+
+function PlatformVision() {
+  return (
+    <section className="shell section platform-vision" id="editions" aria-labelledby="edition-title">
+      <p className="eyebrow">Product vision · future capabilities</p>
+      <h2 id="edition-title">One platform. Multiple editions.</h2>
+      <p className="roadmap-note">Choose a starting configuration for your organization, not a separate application. Our goal is to let you add capabilities as your needs change, while preserving your existing records and configuration.</p>
+      <div className="edition-grid">
+        {editions.map(({ name, audience, plugins }) => (
+          <article className="edition-card" key={name}>
+            <h3>{name}</h3>
+            <p>{audience}</p>
+            <ul aria-label={`Suggested ${name} capabilities`}>
+              {plugins.map((plugin) => <li key={plugin}>{plugin}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p className="edition-note">These are illustrative edition concepts, not available products or finalized feature bundles. Every edition shares the same core. The inventory milestone remains our first priority.</p>
+
+      <div className="platform-principles">
+        <div>
+          <h3>Configure instead of rebuilding.</h3>
+          <p>We envision versioned YAML or JSON configurations that describe enabled plugins, settings, forms and workflows. Businesses could reuse and review these configurations, automate setup and tailor the platform without developing a new application.</p>
+        </div>
+        <div>
+          <h3>Grow at your own pace.</h3>
+          <p>Start small, then add business or IT capabilities. Workload-specific settings could help tune resource usage without creating separate codebases or forcing every customer into the same deployment.</p>
+        </div>
+        <div>
+          <h3>Rebuild with a recovery plan.</h3>
+          <p>Separate the application release, configuration, and persistent data. The goal is repeatable provisioning and recovery with compatible versions, verified backups and separately managed credentials—not configuration alone.</p>
+        </div>
+        <div>
+          <h3>AI-assisted, not AI-dependent.</h3>
+          <p>Optional AI assistance could propose configurations using maintained functionality, with validation and administrator review. We want to reduce the need for one-off generated applications while keeping manual control available.</p>
+        </div>
+      </div>
+    </section>
   );
 }
